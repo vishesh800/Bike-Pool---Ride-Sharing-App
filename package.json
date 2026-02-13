@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mysql2": "^3.15.3"
+  },
+  "name": "bikepooling",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A web application to connect cyclists for shared rides, making commutes more social, sustainable, and accessible.",
+  "main": "server.js",
+  "devDependencies": {},
+  "scripts": {
+  "start": "cd backend && npm run start",
+  "dev": "cd backend && npm run dev"
+},
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

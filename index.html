@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikePool - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/index.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-montserrat">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-10">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-500 animate-spin-slow" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" />
+                </svg>
+                <span class="ml-2 text-xl font-bold text-gray-800">BikePool</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="nav-link text-teal-500 font-medium">Home</a>
+                <a href="how-it-works.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">How It Works</a>
+                <a href="about.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">About</a>
+        <a href="safety.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">Safety</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="login.html" class="px-4 py-2 text-teal-600 font-medium hover:text-teal-800">Login</a>
+                <a href="signup.html" class="px-4 py-2 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">Sign Up</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white pb-4 px-4">
+      <a href="index.html" class="block py-2 text-teal-500 font-medium">Home</a>
+            <a href="how-it-works.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">How It Works</a>
+            <a href="about.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">About</a>
+      <a href="safety.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">Safety</a>
+            <div class="mt-4 flex flex-col space-y-2">
+                <a href="login.html" class="px-4 py-2 text-center text-teal-600 border border-teal-500 rounded-lg font-medium hover:bg-teal-50 transition duration-300">Login</a>
+                <a href="signup.html" class="px-4 py-2 text-center bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+  <!-- Landing Page Content (for logged-out users) -->
+  <div id="landing-page-content">
+    <!-- Hero Section -->
+    <section class="pt-32 pb-12 bg-gradient-to-br from-teal-600 via-teal-500 to-teal-700 text-white text-center relative overflow-hidden">
+      <!-- Animated Background Elements -->
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-teal-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-cyan-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-emerald-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+      </div>
+      <div class="container mx-auto px-4 relative z-10">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in" id="hero-title">Welcome to BikePool</h1>
+        <p class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto fade-in" id="hero-desc">Connect with fellow cyclists, share your commute, and make a positive impact on society. Join our community today!</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-6 fade-in" id="hero-cta">
+          <a href="login.html" class="px-10 py-4 bg-white text-teal-600 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 text-lg shadow-xl transform hover:scale-105">Login</a>
+          <a href="signup.html" class="px-10 py-4 bg-teal-700 text-white rounded-lg font-semibold hover:bg-teal-800 transition duration-300 text-lg shadow-xl transform hover:scale-105">Sign Up</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Statistics Section -->
+    <section class="py-16 bg-white relative -mt-8">
+    <div class="container mx-auto px-4">
+      <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Stat Card 1: Listed Rides -->
+        <div class="text-center stat-card">
+          <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-teal-600" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+              <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z" />
+            </svg>
+          </div>
+          <div class="text-4xl md:text-5xl font-bold text-teal-600 mb-2" id="stat-rides">0</div>
+          <div class="text-gray-600 font-medium">Rides Listed</div>
+        </div>
+
+        <!-- Stat Card 2: Customers Benefitted -->
+        <div class="text-center stat-card">
+          <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+            </svg>
+          </div>
+          <div class="text-4xl md:text-5xl font-bold text-blue-600 mb-2" id="stat-users">0</div>
+          <div class="text-gray-600 font-medium">Users Benefitted</div>
+        </div>
+
+        <!-- Stat Card 3: Carbon Emission Reduced -->
+        <div class="text-center stat-card">
+          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="text-4xl md:text-5xl font-bold text-green-600 mb-2" id="stat-carbon">0</div>
+          <div class="text-gray-600 font-medium">kg CO₂ Saved</div>
+        </div>
+
+        <!-- Stat Card 4: Kilometers Pooled -->
+        <div class="text-center stat-card">
+          <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-600" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="text-4xl md:text-5xl font-bold text-purple-600 mb-2" id="stat-km">0</div>
+          <div class="text-gray-600 font-medium">Kilometers Pooled</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Impact Stats -->
+  <section class="py-16 bg-gradient-to-r from-teal-50 to-cyan-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Our Impact</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Impact Card 1 -->
+        <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+          <div class="text-3xl font-bold text-teal-600 mb-2" id="stat-trips">0</div>
+          <div class="text-gray-600">Successful Trips</div>
+        </div>
+        <!-- Impact Card 2 -->
+        <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+          <div class="text-3xl font-bold text-teal-600 mb-2" id="stat-fuel">0</div>
+          <div class="text-gray-600">Liters Fuel Saved</div>
+        </div>
+        <!-- Impact Card 3 -->
+        <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+          <div class="text-3xl font-bold text-teal-600 mb-2" id="stat-communities">0</div>
+          <div class="text-gray-600">Active Communities</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-gray-800">About the Developer</h2>
+        <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-2xl p-8 md:p-12 shadow-xl">
+          <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-shrink-0">
+              <div class="w-32 h-32 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+                VB
+              </div>
+            </div>
+            <div class="flex-1 text-left">
+              <h3 class="text-2xl font-bold text-gray-800 mb-4">Vishesh Baliyan</h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                Passionate developer and cycling enthusiast who created BikePool to promote sustainable transportation 
+                and build stronger communities. This platform combines technology with environmental consciousness to 
+                make commuting more social, eco-friendly, and accessible.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <a href="https://github.com" target="_blank" class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition duration-300 flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  </svg>
+                  GitHub
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300 flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                  </svg>
+                  LinkedIn
+                </a>
+                <a href="mailto:developer@bikepool.com" class="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition duration-300 flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  Contact
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- Dashboard Content (for logged-in users) -->
+  <div id="dashboard-content" style="display: none;">
+    <!-- Dashboard Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-teal-600 to-cyan-600 text-white">
+      <div class="container mx-auto px-4">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome Back!</h1>
+        <p class="text-xl text-teal-100">Ready to find or offer your next ride?</p>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="py-12 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <a href="find-rides.html" class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition duration-300 text-center group">
+            <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-teal-200 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-600" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Find Rides</h3>
+            <p class="text-gray-600">Discover available rides near you</p>
+          </a>
+          <a href="offer-ride.html" class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition duration-300 text-center group">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Offer a Ride</h3>
+            <p class="text-gray-600">Share your route with others</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section class="py-12 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Your Activity</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+          <div class="bg-teal-50 rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-teal-600 mb-2" id="user-rides">0</div>
+            <div class="text-gray-600">Your Rides</div>
+          </div>
+          <div class="bg-blue-50 rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-blue-600 mb-2" id="user-joined">0</div>
+            <div class="text-gray-600">Joined Rides</div>
+          </div>
+          <div class="bg-green-50 rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-green-600 mb-2" id="user-carbon">0</div>
+            <div class="text-gray-600">kg CO₂ Saved</div>
+          </div>
+          <div class="bg-purple-50 rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-purple-600 mb-2" id="user-rating">0</div>
+            <div class="text-gray-600">Your Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12 mt-16">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h3 class="text-xl font-semibold mb-4">BikePool</h3>
+          <p class="text-gray-300">Making cycling commutes more social, sustainable, and accessible for everyone.</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="how-it-works.html" class="text-gray-300 hover:text-white">How It Works</a></li>
+            <li><a href="about.html" class="text-gray-300 hover:text-white">About Us</a></li>
+            <li><a href="safety.html" class="text-gray-300 hover:text-white">Safety</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Connect</h3>
+          <ul class="space-y-2">
+            <li><a href="contact.html" class="text-gray-300 hover:text-white">Contact Us</a></li>
+            <li><a href="about.html#developer" class="text-gray-300 hover:text-white">About Developer</a></li>
+            <li><a href="faq.html" class="text-gray-300 hover:text-white">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-8 text-center">
+        <p class="text-gray-400">&copy; 2025 BikePool. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/auth-guard.js" defer></script>
+  <style>
+    @keyframes blob {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      33% {
+        transform: translate(30px, -50px) scale(1.1);
+      }
+      66% {
+        transform: translate(-20px, 20px) scale(0.9);
+      }
+      100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+    }
+    .animate-blob {
+      animation: blob 7s infinite;
+    }
+    .animation-delay-2000 {
+      animation-delay: 2s;
+    }
+    .animation-delay-4000 {
+      animation-delay: 4s;
+    }
+    .stat-card {
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+  <script>
+    // Mobile menu toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (event) => {
+        if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+          mobileMenu.classList.add('hidden');
+        }
+      });
+    }
+
+    // Animated counter function (reusable)
+    function animateCounter(elementId, start, end, duration, suffix = '') {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      
+      let startTime = null;
+      const suffixText = suffix;
+      
+      function animate(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        
+        // Easing function for smooth animation
+        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(easeOutQuart * (end - start) + start);
+        
+        // Format numbers with commas
+        element.textContent = current.toLocaleString() + suffixText;
+        
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        }
+      }
+      
+      requestAnimationFrame(animate);
+    }
+
+    const TOKEN_KEY = 'auth_token';
+    const EMAIL_KEY = 'auth_email';
+
+    // Start animation for the landing (global) statistics section
+    function startLandingStatsAnimation() {
+      animateCounter('stat-rides', 0, 1247, 1800);
+      animateCounter('stat-users', 0, 3420, 1800);
+      animateCounter('stat-carbon', 0, 8560, 1800, ' kg');
+      animateCounter('stat-km', 0, 45230, 1800, ' km');
+      animateCounter('stat-trips', 0, 8934, 1800);
+      animateCounter('stat-fuel', 0, 12450, 1800, ' L');
+      animateCounter('stat-communities', 0, 156, 1800);
+    }
+
+    // Start animation for the dashboard (your activity) statistics section.
+    // To keep things visually consistent, we use the same scale of values here.
+    function startDashboardStatsAnimation() {
+      animateCounter('user-rides', 0, 1247, 1800);
+      animateCounter('user-joined', 0, 3420, 1800);
+      animateCounter('user-carbon', 0, 8560, 1800, ' kg');
+      animateCounter('user-rating', 0, 45230, 1800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check authentication status and show appropriate content
+      const legacyToken = localStorage.getItem('token');
+      const token = localStorage.getItem(TOKEN_KEY) || legacyToken;
+      const isAuthenticated = Boolean(token);
+
+      // Migrate legacy token to new key if needed
+      if (legacyToken && !localStorage.getItem(TOKEN_KEY)) {
+        localStorage.setItem(TOKEN_KEY, legacyToken);
+        localStorage.removeItem('token');
+      }
+      
+      const landingContent = document.getElementById('landing-page-content');
+      const dashboardContent = document.getElementById('dashboard-content');
+      
+      if (isAuthenticated) {
+        // Show dashboard for logged-in users
+        if (landingContent) landingContent.style.display = 'none';
+        if (dashboardContent) dashboardContent.style.display = 'block';
+        // Animate dashboard stats with same scale as landing stats
+        setTimeout(startDashboardStatsAnimation, 300);
+      } else {
+        // Show landing page for logged-out users
+        if (landingContent) landingContent.style.display = 'block';
+        if (dashboardContent) dashboardContent.style.display = 'none';
+        
+        // Animate landing page stats immediately so the page never feels blank
+        setTimeout(startLandingStatsAnimation, 300);
+      }
+    });
+
+    // Logout function
+    function logout() {
+      if (window.authHelpers && typeof window.authHelpers.logout === 'function') {
+        window.authHelpers.logout();
+        return;
+      }
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(EMAIL_KEY);
+      localStorage.removeItem('userEmail'); // legacy cleanup
+      window.location.href = 'index.html';
+    }
+    
+    // Make logout available globally
+    window.logout = logout;
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #06d6a0;
+    transition: width 0.3s;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+.safety-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.safety-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.accordion-button {
+    transition: background-color 0.3s;
+}
+.accordion-button:hover {
+    background-color: #f0fdfa;
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+.accordion-content.active {
+    max-height: 500px;
+}
+#app-container {
+    min-height: calc(100vh - 64px - 80px); /* Viewport height minus header and footer */
+} 

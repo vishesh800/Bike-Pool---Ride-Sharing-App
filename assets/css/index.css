@@ -1,0 +1,23 @@
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.bounce {
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.stat-animate {
+  transition: color 0.3s, transform 0.3s;
+}
+.stat-animate:hover {
+  color: #14b8a6;
+  transform: scale(1.08) rotate(-2deg);
+} 

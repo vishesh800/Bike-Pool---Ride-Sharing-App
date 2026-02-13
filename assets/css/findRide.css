@@ -1,0 +1,90 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #06d6a0;
+    transition: width 0.3s;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+.ride-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.ride-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.filter-checkbox:checked + label {
+    background-color: #06d6a0;
+    color: white;
+    border-color: #06d6a0;
+}
+.map-container {
+    height: 500px;
+    background-color: #e5e7eb;
+    position: relative;
+}
+.map-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.map-pin:hover {
+    transform: translate(-50%, -100%) scale(1.1);
+    z-index: 10;
+}
+.map-pin.active {
+    z-index: 20;
+}
+.map-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    width: 200px;
+    display: none;
+    z-index: 30;
+}
+.map-pin:hover .map-tooltip {
+    display: block;
+}
+.tab-button.active {
+    background-color: #06d6a0;
+    color: white;
+}
+#app-container {
+    min-height: calc(100vh - 64px - 80px); /* Viewport height minus header and footer */
+}
+.custom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #06d6a0;
+    cursor: pointer;
+}
+.custom-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #06d6a0;
+    cursor: pointer;
+    border: none;
+} 

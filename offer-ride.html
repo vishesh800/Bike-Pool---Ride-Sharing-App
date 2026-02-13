@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer a Ride - BikePool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #06d6a0;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .map-container {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Crect width='800' height='400' fill='%23e5e7eb'/%3E%3Cpath d='M100,100 L700,100 L700,300 L100,300 Z' stroke='%23d1d5db' stroke-width='2' fill='none' stroke-dasharray='5,5'/%3E%3Cpath d='M200,150 L600,150 L600,250 L200,250 Z' stroke='%239ca3af' stroke-width='2' fill='none'/%3E%3Cpath d='M150,200 L650,200' stroke='%236b7280' stroke-width='3' fill='none'/%3E%3Ccircle cx='250' cy='200' r='10' fill='%23ef4444'/%3E%3Ccircle cx='550' cy='200' r='10' fill='%2310b981'/%3E%3Cpath d='M250,200 Q400,150 550,200' stroke='%233b82f6' stroke-width='3' fill='none'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+        #app-container {
+            min-height: calc(100vh - 64px - 80px); /* Viewport height minus header and footer */
+        }
+        .form-section {
+            transition: all 0.3s ease;
+        }
+        .form-section.hidden {
+            display: none;
+        }
+        .progress-step {
+            transition: all 0.3s ease;
+        }
+        .progress-step.active {
+            background-color: #0d9488;
+            color: white;
+        }
+        .progress-step.completed {
+            background-color: #14b8a6;
+            color: white;
+        }
+        .progress-line {
+            height: 2px;
+            background-color: #d1d5db;
+            flex-grow: 1;
+            margin: 0 8px;
+        }
+        .progress-line.active {
+            background-color: #14b8a6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-10">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-500" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" />
+                </svg>
+                <span class="ml-2 text-xl font-bold text-gray-800">BikePool</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">Home</a>
+                <a href="find-rides.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">Find Rides</a>
+                <a href="offer-ride.html" class="nav-link text-teal-500 font-medium">Offer a Ride</a>
+                <a href="how-it-works.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">How It Works</a>
+                <a href="about.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">About</a>
+                <a href="safety.html" class="nav-link text-gray-700 hover:text-teal-500 font-medium">Safety</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="login.html" class="px-4 py-2 text-teal-600 font-medium hover:text-teal-800">Login</a>
+                <a href="signup.html" class="px-4 py-2 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">Sign Up</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white pb-4 px-4">
+            <a href="index.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">Home</a>
+            <a href="find-rides.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">Find Rides</a>
+            <a href="offer-ride.html" class="block py-2 text-teal-500 font-medium">Offer a Ride</a>
+            <a href="how-it-works.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">How It Works</a>
+            <a href="about.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">About</a>
+            <a href="safety.html" class="block py-2 text-gray-700 hover:text-teal-500 font-medium">Safety</a>
+            <div class="mt-4 flex flex-col space-y-2">
+                <a href="login.html" class="px-4 py-2 text-center text-teal-600 border border-teal-500 rounded-lg font-medium hover:bg-teal-50 transition duration-300">Login</a>
+                <a href="signup.html" class="px-4 py-2 text-center bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="app-container" class="pt-16">
+        <!-- Header Section -->
+        <section class="py-8 bg-teal-600 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-3xl font-bold mb-4">Offer a Ride</h1>
+                <p class="text-xl max-w-2xl mx-auto">Share your commute with others, reduce traffic, and make new friends along the way.</p>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                    <!-- Progress Steps -->
+                    <div class="p-6 bg-gray-50 border-b border-gray-200">
+                        <div class="flex items-center justify-between max-w-2xl mx-auto">
+                            <div class="flex flex-col items-center">
+                                <div class="progress-step active w-10 h-10 rounded-full flex items-center justify-center font-medium">1</div>
+                                <span class="text-xs mt-2">Route</span>
+                            </div>
+                            <div class="progress-line"></div>
+                            <div class="flex flex-col items-center">
+                                <div class="progress-step w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-medium">2</div>
+                                <span class="text-xs mt-2">Details</span>
+                            </div>
+                            <div class="progress-line"></div>
+                            <div class="flex flex-col items-center">
+                                <div class="progress-step w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-medium">3</div>
+                                <span class="text-xs mt-2">Preferences</span>
+                            </div>
+                            <div class="progress-line"></div>
+                            <div class="flex flex-col items-center">
+                                <div class="progress-step w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-medium">4</div>
+                                <span class="text-xs mt-2">Review</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="offer-ride-form">
+                        <!-- Step 1: Route Information -->
+                        <div id="step-1" class="form-section p-6">
+                            <h2 class="text-2xl font-semibold mb-6">Route Information</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="start-location" class="block text-gray-700 font-medium mb-2">Start Location</label>
+                                    <div class="relative">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-3 top-3" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                                        </svg>
+                                        <input type="text" id="start-location" class="pl-10 w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="Enter start location">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="destination" class="block text-gray-700 font-medium mb-2">Destination</label>
+                                    <div class="relative">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-3 top-3" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                                        </svg>
+                                        <input type="text" id="destination" class="pl-10 w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="Enter destination">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Route Map</label>
+                                <div class="map-container h-64 rounded-lg border border-gray-300"></div>
+                                <p class="text-sm text-gray-500 mt-2">You can adjust your route by dragging the points on the map</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="route-distance" class="block text-gray-700 font-medium mb-2">Estimated Distance</label>
+                                    <div class="relative">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-3 top-3" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd" />
+                                        </svg>
+                                        <input type="text" id="route-distance" class="pl-10 w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" value="3.5 miles" readonly>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="route-duration" class="block text-gray-700 font-medium mb-2">Estimated Duration</label>
+                                    <div class="relative">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-3 top-3" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                        </svg>
+                                        <input type="text" id="route-duration" class="pl-10 w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" value="25 minutes" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="button" id="next-step-1" class="px-6 py-2 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Ride Details -->
+                        <div id="step-2" class="form-section p-6 hidden">
+                            <h2 class="text-2xl font-semibold mb-6">Ride Details</h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="ride-date" class="block text-gray-700 font-medium mb-2">Date</label>
+                                    <input type="date" id="ride-date" class="w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label for="ride-time" class="block text-gray-700 font-medium mb-2">Time</label>
+                                    <input type="time" id="ride-time" class="w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Ride Frequency</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="flex items-center">
+                                        <input type="radio" id="one-time" name="frequency" value="one-time" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="one-time" class="ml-2 block text-gray-700">One-time ride</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="daily" name="frequency" value="daily" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="daily" class="ml-2 block text-gray-700">Daily</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="weekly" name="frequency" value="weekly" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="weekly" class="ml-2 block text-gray-700">Weekly</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="weekly-options" class="mb-6 hidden">
+                                <label class="block text-gray-700 font-medium mb-2">Days of the Week</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="monday" name="days" value="monday" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="monday" class="ml-2 block text-gray-700">Monday</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="tuesday" name="days" value="tuesday" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="tuesday" class="ml-2 block text-gray-700">Tuesday</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="wednesday" name="days" value="wednesday" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="wednesday" class="ml-2 block text-gray-700">Wednesday</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="thursday" name="days" value="thursday" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="thursday" class="ml-2 block text-gray-700">Thursday</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="friday" name="days" value="friday" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="friday" class="ml-2 block text-gray-700">Friday</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="saturday" name="days" value="saturday" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="saturday" class="ml-2 block text-gray-700">Saturday</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="sunday" name="days" value="sunday" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="sunday" class="ml-2 block text-gray-700">Sunday</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="available-spots" class="block text-gray-700 font-medium mb-2">Available Spots</label>
+                                    <select id="available-spots" class="w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                        <option value="1">1 Person</option>
+                                        <option value="2">2 People</option>
+                                        <option value="3">3 People</option>
+                                        <option value="4">4 People</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="bike-type" class="block text-gray-700 font-medium mb-2">Bike Type</label>
+                                    <select id="bike-type" class="w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                        <option value="road">Road Bike</option>
+                                        <option value="mountain">Mountain Bike</option>
+                                        <option value="hybrid">Hybrid Bike</option>
+                                        <option value="electric">Electric Bike</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between">
+                                <button type="button" id="prev-step-2" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition duration-300">Previous</button>
+                                <button type="button" id="next-step-2" class="px-6 py-2 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Rider Preferences -->
+                        <div id="step-3" class="form-section p-6 hidden">
+                            <h2 class="text-2xl font-semibold mb-6">Rider Preferences</h2>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Experience Level</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="flex items-center">
+                                        <input type="radio" id="beginner" name="experience" value="beginner" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="beginner" class="ml-2 block text-gray-700">Beginner</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="intermediate" name="experience" value="intermediate" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="intermediate" class="ml-2 block text-gray-700">Intermediate</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="advanced" name="experience" value="advanced" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="advanced" class="ml-2 block text-gray-700">Advanced</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Pace Preference</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="flex items-center">
+                                        <input type="radio" id="relaxed" name="pace" value="relaxed" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="relaxed" class="ml-2 block text-gray-700">Relaxed</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="moderate" name="pace" value="moderate" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="moderate" class="ml-2 block text-gray-700">Moderate</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="fast" name="pace" value="fast" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300">
+                                        <label for="fast" class="ml-2 block text-gray-700">Fast</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label for="additional-info" class="block text-gray-700 font-medium mb-2">Additional Information</label>
+                                <textarea id="additional-info" rows="4" class="w-full border border-gray-300 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="Share any additional details about your ride that might be helpful for potential riders..."></textarea>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Amenities</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="helmet" name="amenities" value="helmet" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="helmet" class="ml-2 block text-gray-700">Extra Helmet Available</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="lock" name="amenities" value="lock" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="lock" class="ml-2 block text-gray-700">Bike Lock Available</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="lights" name="amenities" value="lights" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="lights" class="ml-2 block text-gray-700">Bike Lights Available</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="repair" name="amenities" value="repair" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                        <label for="repair" class="ml-2 block text-gray-700">Repair Kit Available</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between">
+                                <button type="button" id="prev-step-3" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition duration-300">Previous</button>
+                                <button type="button" id="next-step-3" class="px-6 py-2 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Review and Submit -->
+                        <div id="step-4" class="form-section p-6 hidden">
+                            <h2 class="text-2xl font-semibold mb-6">Review Your Ride</h2>
+                            
+                            <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-700 mb-2">Route Information</h3>
+                                                                <p class="text-gray-600"><span class="font-medium">From:</span> <span id="review-start">Sector 17</span></p>
+                        <p class="text-gray-600"><span class="font-medium">To:</span> <span id="review-destination">IT Park</span></p>
+                                        <p class="text-gray-600"><span class="font-medium">Distance:</span> <span id="review-distance">3.5 miles</span></p>
+                                        <p class="text-gray-600"><span class="font-medium">Duration:</span> <span id="review-duration">25 minutes</span></p>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-700 mb-2">Ride Details</h3>
+                                        <p class="text-gray-600"><span class="font-medium">Date:</span> <span id="review-date">June 15, 2023</span></p>
+                                        <p class="text-gray-600"><span class="font-medium">Time:</span> <span id="review-time">8:00 AM</span></p>
+                                        <p class="text-gray-600"><span class="font-medium">Frequency:</span> <span id="review-frequency">Daily</span></p>
+                                        <p class="text-gray-600"><span class="font-medium">Available Spots:</span> <span id="review-spots">2</span></p>
+                                    </div>
+                                </div>
+                                <div class="mt-6">
+                                    <h3 class="font-semibold text-gray-700 mb-2">Preferences</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded" id="review-bike-type">Road Bike</span>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded" id="review-experience">Intermediate</span>
+                                        <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded" id="review-pace">Moderate</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded" id="review-amenities">Extra Helmet</span>
+                                    </div>
+                                </div>
+                                <div class="mt-6">
+                                    <h3 class="font-semibold text-gray-700 mb-2">Additional Information</h3>
+                                    <p class="text-gray-600" id="review-additional-info">I commute this route every weekday and would love some company. The route is mostly flat with a few small hills. We'll be taking the bike path for most of the journey.</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="terms" name="terms" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded">
+                                    <label for="terms" class="ml-2 block text-gray-700">I agree to the <a href="terms.html" class="text-teal-600 hover:underline">Terms of Service</a> and <a href="privacy.html" class="text-teal-600 hover:underline">Privacy Policy</a></label>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between">
+                                <button type="button" id="prev-step-4" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition duration-300">Previous</button>
+                                <button type="submit" id="submit-ride" class="px-6 py-2 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">List My Ride</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Message (Hidden by default) -->
+        <section id="success-message" class="py-12 bg-gray-50 hidden">
+            <div class="container mx-auto px-4 text-center">
+                <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-8">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-500" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-4">Your Ride Has Been Listed!</h2>
+                        <p class="text-gray-600 mb-6">Thank you for offering your ride. Potential riders will now be able to see your listing and request to join.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <a href="my-rides.html" class="px-6 py-2 bg-teal-500 text-white rounded-lg font-medium hover:bg-teal-600 transition duration-300">View My Rides</a>
+                            <a href="index.html" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition duration-300">Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="py-12 bg-teal-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold mb-8 text-center">Tips for a Great Ride Experience</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Be Clear About Your Route</h3>
+                        <p class="text-gray-600">Provide detailed information about your route, including any hills, bike lanes, or potential hazards. This helps riders decide if the route matches their comfort level.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Be Punctual</h3>
+                        <p class="text-gray-600">Respect others' time by arriving at the meeting point a few minutes early. If you're running late, make sure to notify your ride companions through the app.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Be Friendly and Inclusive</h3>
+                        <p class="text-gray-600">Create a welcoming environment for all riders, regardless of their experience level. Remember that everyone was a beginner once, and a positive experience will keep them coming back.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">BikePool</h3>
+                    <p class="text-gray-300">Making cycling commutes more social, sustainable, and accessible for everyone.</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="find-rides.html" class="text-gray-300 hover:text-white">Find Rides</a></li>
+                        <li><a href="offer-ride.html" class="text-gray-300 hover:text-white">Offer a Ride</a></li>
+                        <li><a href="how-it-works.html" class="text-gray-300 hover:text-white">How It Works</a></li>
+                        <li><a href="safety.html" class="text-gray-300 hover:text-white">Safety</a></li>
+                        <li><a href="faq.html" class="text-gray-300 hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">About</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-300 hover:text-white">Our Mission</a></li>
+                        <li><a href="team.html" class="text-gray-300 hover:text-white">Team</a></li>
+                        <li><a href="careers.html" class="text-gray-300 hover:text-white">Careers</a></li>
+                        <li><a href="press.html" class="text-gray-300 hover:text-white">Press</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="terms.html" class="text-gray-300 hover:text-white">Terms of Service</a></li>
+                        <li><a href="privacy.html" class="text-gray-300 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="cookies.html" class="text-gray-300 hover:text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 BikePool. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/auth.js" defer></script>
+    <script src="assets/js/auth-guard.js" defer></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Multi-step form navigation
+        const steps = [
+            document.getElementById('step-1'),
+            document.getElementById('step-2'),
+            document.getElementById('step-3'),
+            document.getElementById('step-4')
+        ];
+
+        const progressSteps = document.querySelectorAll('.progress-step');
+        const progressLines = document.querySelectorAll('.progress-line');
+
+        let currentStep = 0;
+
+        // Next step buttons
+        document.getElementById('next-step-1').addEventListener('click', () => {
+            goToStep(1);
+        });
+
+        document.getElementById('next-step-2').addEventListener('click', () => {
+            goToStep(2);
+        });
+
+        document.getElementById('next-step-3').addEventListener('click', () => {
+            goToStep(3);
+        });
+
+        // Previous step buttons
+        document.getElementById('prev-step-2').addEventListener('click', () => {
+            goToStep(0);
+        });
+
+        document.getElementById('prev-step-3').addEventListener('click', () => {
+            goToStep(1);
+        });
+
+        document.getElementById('prev-step-4').addEventListener('click', () => {
+            goToStep(2);
+        });
+
+        function goToStep(stepIndex) {
+            steps[currentStep].classList.add('hidden');
+            steps[stepIndex].classList.remove('hidden');
+            
+            // Update progress indicators
+            updateProgress(stepIndex);
+            
+            currentStep = stepIndex;
+            
+            // Scroll to top of form
+            window.scrollTo({
+                top: document.querySelector('.max-w-4xl').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        function updateProgress(stepIndex) {
+            // Update step indicators
+            for (let i = 0; i < progressSteps.length; i++) {
+                if (i < stepIndex) {
+                    progressSteps[i].classList.remove('active');
+                    progressSteps[i].classList.add('completed');
+                } else if (i === stepIndex) {
+                    progressSteps[i].classList.add('active');
+                    progressSteps[i].classList.remove('completed');
+                } else {
+                    progressSteps[i].classList.remove('active', 'completed');
+                }
+            }
+            
+            // Update progress lines
+            for (let i = 0; i < progressLines.length; i++) {
+                if (i < stepIndex) {
+                    progressLines[i].classList.add('active');
+                } else {
+                    progressLines[i].classList.remove('active');
+                }
+            }
+        }
+
+        // Weekly options toggle
+        const frequencyRadios = document.querySelectorAll('input[name="frequency"]');
+        const weeklyOptions = document.getElementById('weekly-options');
+
+        frequencyRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'weekly') {
+                    weeklyOptions.classList.remove('hidden');
+                } else {
+                    weeklyOptions.classList.add('hidden');
+                }
+            });
+        });
+
+        // Form submission
+        const offerRideForm = document.getElementById('offer-ride-form');
+        const successMessage = document.getElementById('success-message');
+
+        offerRideForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // In a real app, this would submit the form data to the server
+            // For demo purposes, we'll just show the success message
+            document.querySelector('.max-w-4xl').classList.add('hidden');
+            successMessage.classList.remove('hidden');
+            
+            // Scroll to success message
+            window.scrollTo({
+                top: successMessage.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        });
+
+        // Update review information dynamically
+        document.getElementById('start-location').addEventListener('input', (e) => {
+            document.getElementById('review-start').textContent = e.target.value || 'Sector 17';
+        });
+
+        document.getElementById('destination').addEventListener('input', (e) => {
+            document.getElementById('review-destination').textContent = e.target.value || 'IT Park';
+        });
+
+        document.getElementById('ride-date').addEventListener('change', (e) => {
+            const date = new Date(e.target.value);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('review-date').textContent = date.toLocaleDateString('en-US', options);
+        });
+
+        document.getElementById('ride-time').addEventListener('change', (e) => {
+            document.getElementById('review-time').textContent = formatTime(e.target.value);
+        });
+
+        document.getElementById('available-spots').addEventListener('change', (e) => {
+            document.getElementById('review-spots').textContent = e.target.value;
+        });
+
+        document.getElementById('bike-type').addEventListener('change', (e) => {
+            const bikeType = e.target.options[e.target.selectedIndex].text;
+            document.getElementById('review-bike-type').textContent = bikeType;
+        });
+
+        document.querySelectorAll('input[name="experience"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    document.getElementById('review-experience').textContent = e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1);
+                }
+            });
+        });
+
+        document.querySelectorAll('input[name="pace"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    document.getElementById('review-pace').textContent = e.target.value.charAt(0).toUpperCase() + e.target.value.slice(1);
+                }
+            });
+        });
+
+        document.getElementById('additional-info').addEventListener('input', (e) => {
+            document.getElementById('review-additional-info').textContent = e.target.value || 'I commute this route every weekday and would love some company. The route is mostly flat with a few small hills. We will be taking the bike path for most of the journey.';
+        });
+
+        function formatTime(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const hour12 = hour % 12 || 12;
+            return `${hour12}:${minutes} ${ampm}`;
+        }
+    </script>
+    <script src="assets/js/auth-guard.js"></script>
+</body>
+</html>

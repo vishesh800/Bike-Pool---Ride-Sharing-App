@@ -1,0 +1,14 @@
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.bg-teal-50:hover, .bg-white:hover {
+  box-shadow: 0 8px 32px 0 rgba(20,184,166,0.15);
+  transform: translateY(-4px) scale(1.03);
+  transition: box-shadow 0.3s, transform 0.3s;
+} 
